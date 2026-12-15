@@ -21,6 +21,7 @@ import { ENVIOS, FAQ_ITEMS, GARANTIA, RUTINA, VOCES } from "@/lib/cosalka/conten
 import { formatPrice, type ProductDTO } from "@/lib/products-client";
 import { useProducts } from "@/hooks/use-products";
 import { useCart } from "@/store/cart";
+import { StoreLabHero } from "./StoreLabHero";
 
 const CATEGORIES = [
   { id: "todos", label: "Todos" },
@@ -149,61 +150,8 @@ export function StoreHome() {
 
   return (
     <div className="w-full">
-      {/* ── header ─────────────────────────────────────────────── */}
-      <header className="mx-auto w-full max-w-6xl px-5 pb-16 pt-36 sm:px-10 sm:pt-44">
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="font-mono text-[9px] uppercase tracking-[0.36em] text-black/45"
-        >
-          Tienda oficial · Nutragen por Cosalka
-        </motion.p>
-
-        <GlowTitle
-          as="h1"
-          mode="mount"
-          delay={0.1}
-          className="mt-6 text-[clamp(2.4rem,5.6vw,4.8rem)] font-medium leading-[1.02] tracking-[-0.04em] text-ink"
-          lines={[
-            [
-              { t: "La " },
-              { t: "colección", c: "gold-text glow-gold" },
-              { t: " completa." },
-            ],
-          ]}
-        />
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.55 }}
-          className="mt-5 font-mono text-[9.5px] uppercase tracking-[0.3em] text-black/45"
-        >
-          Tecnología nutragenética · 500 ml · acompañamiento 30 días
-        </motion.p>
-
-        {/* trust strip */}
-        <motion.ul
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.65 }}
-          className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4"
-          aria-label="Ventajas de la tienda"
-        >
-          {TRUST.map(({ icon: Icon, label }) => (
-            <li
-              key={label}
-              className="flex items-center gap-3 rounded-xl border border-black/[0.08] bg-white/70 px-4 py-3.5 backdrop-blur-sm"
-            >
-              <Icon size={15} className="shrink-0 text-gold-deep" strokeWidth={1.75} />
-              <span className="text-[10px] uppercase leading-snug tracking-[0.14em] text-black/55">
-                {label}
-              </span>
-            </li>
-          ))}
-        </motion.ul>
-      </header>
+      {/* ── lab slide (first screen) ─────────────────────────── */}
+      <StoreLabHero trust={TRUST} videoSide="right" />
 
       {/* ── marquee ────────────────────────────────────────────── */}
       <div
@@ -228,7 +176,7 @@ export function StoreHome() {
       </div>
 
       {/* ── catalog ────────────────────────────────────────────── */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-10" aria-label="Catálogo">
+      <section id="catalogo" className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-20 sm:px-10" aria-label="Catálogo">
         <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.03em] text-ink">
             El <span className="gold-text glow-soft">catálogo.</span>
