@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, FlaskConical, type LucideIcon } from "lucide-react";
 import { GlowTitle } from "@/components/cosalka/GlowTitle";
+import { LoopVideoBg } from "./LoopVideoBg";
 
 /** Clips shown in the lab slide, played one after the other in a loop. */
 const LAB_CLIPS = [
@@ -228,30 +229,21 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
     >
       {/* ── laboratory backdrop ─────────────────────────────── */}
       <motion.div aria-hidden style={{ y: bgY }} className="absolute inset-0 -z-10">
-        <div
-          className="absolute inset-[-6%] scale-110 bg-cover bg-center blur-[18px] saturate-[0.85]"
-          style={{ backgroundImage: "url(/images/client/laboratorio-fondo.jpg)" }}
+        <LoopVideoBg
+          src="/videos/tienda-laboratorio-fondo.mp4"
+          poster="/videos/posters/tienda-laboratorio-fondo.jpg"
+          className="absolute inset-[-3%] scale-105 blur-[2px] saturate-[0.9]"
         />
-        {/* clinical light wash */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-[#eef0f2]/55 to-paper" />
-        {/* lab tile grid */}
+        {/* clinical light wash: keeps the copy side readable, lab visible on the video side */}
         <div
-          className="absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(13,13,13,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(13,13,13,0.07) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-          }}
+          className={`absolute inset-0 ${
+            videoSide === "right"
+              ? "bg-gradient-to-r from-white/80 via-white/45 to-white/10"
+              : "bg-gradient-to-l from-white/80 via-white/45 to-white/10"
+          }`}
         />
-        {/* ceiling light strips */}
-        <div className="absolute inset-x-0 top-0 flex justify-center gap-[12vw] pt-20 opacity-70">
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className="h-1.5 w-[14vw] rounded-full bg-white shadow-[0_0_40px_12px_rgba(255,255,255,0.9)]"
-            />
-          ))}
-        </div>
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/60 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-paper" />
       </motion.div>
 
       <div
