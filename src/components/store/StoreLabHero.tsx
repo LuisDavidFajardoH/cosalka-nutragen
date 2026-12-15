@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, FlaskConical, type LucideIcon } from "lucide-react";
 import { GlowTitle } from "@/components/cosalka/GlowTitle";
-import { LoopVideoBg } from "./LoopVideoBg";
+import { CrossfadeVideo } from "./CrossfadeVideo";
 
 /** Clips shown in the lab slide, played one after the other in a loop. */
 const LAB_CLIPS = [
@@ -31,7 +31,6 @@ interface Props {
  */
 export function StoreLabHero({ videoSide = "right", trust }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [clip, setClip] = useState(0);
 
   const { scrollYProgress } = useScroll({
@@ -40,16 +39,6 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const cardY = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
-
-  // Restart playback whenever the clip changes (autoplay alone only covers the first one).
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.load();
-    v.play().catch(() => {});
-  }, [clip]);
-
-  const next = () => setClip((c) => (c + 1) % LAB_CLIPS.length);
 
   const videoCol = (
     <motion.div
@@ -67,18 +56,13 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
 
       <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/40 p-2 shadow-[0_40px_90px_-30px_rgba(13,13,13,0.45)] backdrop-blur-md">
         <div className="relative aspect-[464/832] overflow-hidden rounded-[1.6rem] bg-[#dfe1e4]">
-          <video
-            ref={videoRef}
-            key={LAB_CLIPS[clip].src}
-            className="absolute inset-0 h-full w-full object-cover"
-            src={LAB_CLIPS[clip].src}
-            poster={LAB_CLIPS[clip].poster}
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            onEnded={next}
-            aria-label="Paso 1 Treatment y Paso 2 Moisturizer girando en el laboratorio Cosalka"
+          <CrossfadeVideo
+            clips={LAB_CLIPS}
+            fade={0.9}
+            index={clip}
+            onIndexChange={setClip}
+            className="absolute inset-0"
+            label="Paso 1 Treatment y Paso 2 Moisturizer girando en el laboratorio Cosalka"
           />
           {/* scan line */}
           <motion.div
@@ -132,7 +116,12 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
   );
 
   const copyCol = (
-    <div className="relative">
+    <div className="relative isolate">
+      {/* soft light behind the copy so it reads over the lab video */}
+      <div
+        aria-hidden
+        className="absolute -inset-x-16 -inset-y-14 -z-10 rounded-[4rem] bg-[radial-gradient(closest-side,rgba(255,255,255,0.78),rgba(255,255,255,0.35)_60%,transparent)] blur-2xl"
+      />
       <motion.p
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -229,21 +218,26 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
     >
       {/* ── laboratory backdrop ─────────────────────────────── */}
       <motion.div aria-hidden style={{ y: bgY }} className="absolute inset-0 -z-10">
-        <LoopVideoBg
-          src="/videos/tienda-laboratorio-fondo.mp4"
-          poster="/videos/posters/tienda-laboratorio-fondo.jpg"
-          className="absolute inset-[-3%] scale-105 blur-[2px] saturate-[0.9]"
+        <CrossfadeVideo
+          clips={[
+            {
+              src: "/videos/tienda-laboratorio-fondo.mp4",
+              poster: "/videos/posters/tienda-laboratorio-fondo.jpg",
+            },
+          ]}
+          fade={1.4}
+          className="absolute inset-[-2%] scale-[1.03]"
         />
         {/* clinical light wash: keeps the copy side readable, lab visible on the video side */}
         <div
           className={`absolute inset-0 ${
             videoSide === "right"
-              ? "bg-gradient-to-r from-white/80 via-white/45 to-white/10"
-              : "bg-gradient-to-l from-white/80 via-white/45 to-white/10"
+              ? "bg-gradient-to-r from-white/50 via-white/10 to-transparent"
+              : "bg-gradient-to-l from-white/50 via-white/10 to-transparent"
           }`}
         />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/60 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-paper" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/45 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
       </motion.div>
 
       <div
