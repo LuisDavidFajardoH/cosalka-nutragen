@@ -285,3 +285,13 @@ export const CIERRE = {
 export const FLAGSHIP_SLUG = "paquete-doble-accion";
 
 export type { StageName };
+
+/**
+ * WhatsApp contact (floating button on every page). Number in international
+ * format, digits only: country code + number, e.g. "5215512345678" for México.
+ * Set NEXT_PUBLIC_WHATSAPP_NUMBER in the environment or edit the fallback here.
+ */
+export const WHATSAPP = {
+  number: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
+  message: "Hola, me interesa el protocolo Nutragen de Cosalka. ¿Me pueden dar más información?",
+};

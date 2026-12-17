@@ -6,6 +6,7 @@ import { ArrowRight, Globe } from "lucide-react";
 import { GlowTitle } from "@/components/cosalka/GlowTitle";
 import { ESNO, ORIGEN, SCIENCE_STATS } from "@/lib/cosalka/content";
 import { fadeUp } from "./fade";
+import { StoreTestimonial } from "./StoreTestimonial";
 
 const CERTS = [
   "HECHO EN MÉXICO",
@@ -92,6 +93,15 @@ export function StoreAbout() {
           ))}
         </motion.ol>
       </section>
+
+      {/* video testimonial */}
+      <StoreTestimonial
+        src="/videos/testimonio-pepe-landeros.mp4"
+        poster="/videos/posters/testimonio-pepe-landeros.jpg"
+        name="Pepe Landeros"
+        caption="Testimonio · Laboratorio Cosalka"
+        duration="1:30"
+      />
 
       {/* science stats */}
       <section className="mx-auto w-full max-w-4xl px-5 pb-20 sm:px-10" aria-label="Ciencia">
