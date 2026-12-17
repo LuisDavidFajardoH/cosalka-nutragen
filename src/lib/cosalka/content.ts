@@ -292,6 +292,6 @@ export type { StageName };
  * Set NEXT_PUBLIC_WHATSAPP_NUMBER in the environment or edit the fallback here.
  */
 export const WHATSAPP = {
-  number: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
+  number: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "525573640533").replace(/\D/g, ""),
   message: "Hola, me interesa el protocolo Nutragen de Cosalka. ¿Me pueden dar más información?",
 };
