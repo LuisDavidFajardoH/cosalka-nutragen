@@ -9,3 +9,6 @@ build
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+
+# temp files left by macOS video export
+*.sb-*
