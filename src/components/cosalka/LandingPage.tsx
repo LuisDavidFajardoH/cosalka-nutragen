@@ -16,6 +16,9 @@ import { Footer } from "./Footer";
 import { FrameRails } from "./FrameRails";
 import { CartDrawer } from "./CartDrawer";
 import { StickyBuyBar } from "./StickyBuyBar";
+import { Historia } from "./Historia";
+import { CasosReales } from "./CasosReales";
+import { LabBackdropLazy } from "./three/LabBackdropLazy";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { useProducts } from "@/hooks/use-products";
 
@@ -38,6 +41,9 @@ export function LandingPage() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-paper text-ink selection:bg-gold selection:text-graphite">
+      {/* 3D lab layer — molecules + DNA helix moving with the scroll */}
+      <LabBackdropLazy />
+
       {/* light cinematic vignette */}
       <div aria-hidden className="paper-vignette pointer-events-none fixed inset-0 z-[1]" />
 
@@ -50,11 +56,13 @@ export function LandingPage() {
       {/* main content — no stacking context: children pick their own layer */}
       <main className="pointer-events-none relative">
         <Hero />
+        <Historia />
         <TrustBar />
         <BuyBox />
         <Verdad />
         <Rutina />
         <Reviews />
+        <CasosReales />
         <GaleriaReal />
         <Videos />
         <Garantia />

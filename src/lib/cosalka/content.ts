@@ -295,3 +295,135 @@ export const WHATSAPP = {
   number: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "525573640533").replace(/\D/g, ""),
   message: "Hola, me interesa el protocolo Nutragen de Cosalka. ¿Me pueden dar más información?",
 };
+
+/* ── Efectividad ─────────────────────────────────────────────────────────
+ * TODO: completar `source` con la referencia del documento de respaldo
+ * que envía Cosalka (estudio, muestra y fecha).
+ */
+export const EFECTIVIDAD = {
+  value: "95%",
+  label: "de efectividad",
+  note: "*Según el estudio de efectividad de Cosalka.",
+  source: "",
+};
+
+/* ── Nuestra historia ────────────────────────────────────────────────────
+ * Texto enviado por Mauricio García (fundador), publicado tal cual;
+ * solo se corrigieron acentos y ortografía.
+ */
+export const HISTORIA = {
+  kicker: "Nuestra historia · Marca y fundación",
+  intro:
+    "Este emprendimiento tiene una gran historia y les contaremos cómo es que decidimos crear esta marca y fundación.",
+  paragraphs: [
+    "Mi padre hace 12 años le diagnosticaron cáncer sarcoma, del cual es uno de los tipos con menos información acerca de cómo combatir este tumor.",
+    "Con la suerte en contra, sin ningún tipo de seguro médico, el pronóstico para la vida de mi padre era desfavorable.",
+    "A mi padre, como a muchas personas, lo desahuciaron, le dieron un par de meses para sobrevivir e intentaron convencerlo de hacer quimioterapia y radiación; sin embargo, se negó a ese tratamiento debido a sus efectos secundarios.",
+    "Decidió empezar una investigación a base de más de 500 plantas alrededor del mundo para poder curarse, experimentando con su propio cuerpo sin importar las consecuencias, ya que él estaba decidido a curarse y encontrar la verdad acerca de estas enfermedades.",
+    "Al día de hoy, 15 de septiembre del 2025, después de 12 años, él sigue en pie y se dedica a tratar cáncer y VIH con métodos 100% alternativos.",
+    "Hace 5 años empezamos una nueva investigación para enfermedades en la piel, ya que yo empecé a padecer psoriasis. Le comenté: «Padre, si podemos curar esas enfermedades, deberíamos probarlo en el órgano más grande, que es la dermis, y ver en cuáles padecimientos hay resultados más efectivos para ayudar a más personas».",
+    "Dentro de nuestra investigación los resultados fueron completamente impactantes. Personas que sufrían de #Dermatitis, #Psoriasis, #HerpesZóster y #Rosácea mostraban resultados positivos libres de efectos secundarios.",
+    "Ahora que ya tenemos perfeccionada nuestra fórmula, estamos aquí para ayudar a quienes lo necesiten aquí en México. Pueden ponerse en contacto para poder brindarles asesoramiento y grandes descuentos en nuestra línea a cambio de su testimonio, para poder llegar a más personas no solo en México sino en todo el mundo. ❤️🇲🇽🙌",
+  ],
+  signature: "Mauricio García · Fundador de Cosalka",
+  stats: [
+    { value: "12", label: "años de investigación" },
+    { value: "+500", label: "plantas estudiadas" },
+    { value: "5", label: "años en dermatología" },
+  ],
+  disclaimer:
+    "Historia personal de la familia fundadora. Nutragen es un producto cosmético para el cuidado de la piel y no sustituye el diagnóstico ni el tratamiento médico.",
+};
+
+/* ── Casos reales con fotos (antes / después) ────────────────────────────
+ * Fotos reales con consentimiento firmado. Menores sin nombre real.
+ */
+export interface CasoReal {
+  id: string;
+  name: string;
+  condition: string;
+  /** Leave empty when the patient sent photos but no words of their own. */
+  quote?: string;
+  /** Pair of photos; a single photo is shown without before/after labels. */
+  photos: { src: string; label?: "Antes" | "Después"; alt: string }[];
+  /** CSS aspect ratio for the photo frames. */
+  aspect: string;
+}
+
+export const CASOS: CasoReal[] = [
+  {
+    id: "nina-cuello",
+    name: "Mamá de paciente",
+    condition: "Dermatitis atópica en cuello",
+    quote: "Mi niña ya regresó a clases con mejor autoestima.",
+    photos: [
+      { src: "/images/testimonios/nina-cuello-antes.jpg", label: "Antes", alt: "Cuello de una niña con dermatitis atópica antes del protocolo" },
+      { src: "/images/testimonios/nina-cuello-despues.jpg", label: "Después", alt: "Cuello de la misma niña después del protocolo" },
+    ],
+    aspect: "1 / 1",
+  },
+  {
+    id: "guadalupe",
+    name: "Guadalupe R.",
+    condition: "Psoriasis en cuello y pecho · Día 48",
+    quote: "Tenía cuello y pecho en carne viva. Ya puedo usar escote otra vez sin pensar en quién me está viendo.",
+    photos: [
+      { src: "/images/testimonios/guadalupe-antes.jpg", label: "Antes", alt: "Cuello y pecho con psoriasis antes del protocolo" },
+      { src: "/images/testimonios/guadalupe-despues.jpg", label: "Después", alt: "Cuello y pecho después de 48 días" },
+    ],
+    aspect: "1 / 1",
+  },
+  {
+    id: "rocio",
+    name: "Rocío N.",
+    condition: "Psoriasis en pies y rodillas · Semana 2",
+    photos: [
+      { src: "/images/testimonios/rocio-antes.jpg", label: "Antes", alt: "Pierna con placas de psoriasis antes del protocolo" },
+      { src: "/images/testimonios/rocio-despues.jpg", label: "Después", alt: "La misma pierna en la semana 2" },
+    ],
+    aspect: "1 / 1",
+  },
+  {
+    id: "gustavo",
+    name: "Gustavo Robles",
+    condition: "Psoriasis palmar",
+    quote: "La psoriasis me llegó a afectar tanto que no podía trabajar; estuve a punto de ser despedido del taller hasta que probé estos productos.",
+    photos: [
+      { src: "/images/testimonios/gustavo-antes.jpg", label: "Antes", alt: "Palma de la mano con psoriasis y piel agrietada" },
+      { src: "/images/testimonios/gustavo-despues.jpg", label: "Después", alt: "Palma de la mano sin lesiones después del protocolo" },
+    ],
+    aspect: "3 / 4",
+  },
+  {
+    id: "estudiante",
+    name: "Estudiante de bachillerato",
+    condition: "Dermatitis atópica severa",
+    quote: "Soy estudiante de bachillerato y tenía que cursar en línea, ya que mi problema me afectó mucho; llegué a un punto muy fuerte por depresión. Conocí al dueño y me ayudó con mi problema. Comparto mi historia para que más personas la usen.",
+    photos: [
+      { src: "/images/testimonios/estudiante-antes.jpg", label: "Antes", alt: "Rostro con dermatitis atópica severa alrededor de los ojos" },
+      { src: "/images/testimonios/estudiante-despues.jpg", label: "Después", alt: "Párpados sin lesiones después del protocolo" },
+    ],
+    aspect: "16 / 9",
+  },
+  {
+    id: "bebe-dermatitis",
+    name: "Mamá de paciente",
+    condition: "Dermatitis en bebé",
+    quote: "Como madre siempre nos preocupamos por nuestros hijos y buscamos siempre lo mejor. Me enteré de la historia de Mauricio, nos orientó sobre los productos; estoy muy agradecida.",
+    photos: [
+      { src: "/images/testimonios/bebe-antes.jpg", label: "Antes", alt: "Mejilla de un bebé enrojecida por dermatitis" },
+      { src: "/images/testimonios/bebe-despues.jpg", label: "Después", alt: "El mismo bebé con la piel de la cara sin enrojecimiento" },
+    ],
+    aspect: "3 / 4",
+  },
+  {
+    id: "nino-corticoides",
+    name: "Familia de paciente",
+    condition: "Dermatitis atópica",
+    quote: "Los corticoides eran demasiado agresivos y no dejaban dormir a mi niño hasta que encontramos Nutragen.",
+    photos: [
+      { src: "/images/testimonios/nino-dormido.jpg", alt: "Niño durmiendo tranquilo durante el protocolo" },
+    ],
+    aspect: "16 / 9",
+  },
+];

@@ -7,6 +7,8 @@ import { GlowTitle } from "@/components/cosalka/GlowTitle";
 import { ESNO, ORIGEN, SCIENCE_STATS } from "@/lib/cosalka/content";
 import { fadeUp } from "./fade";
 import { StoreTestimonial } from "./StoreTestimonial";
+import { Historia } from "@/components/cosalka/Historia";
+import { CasosReales } from "@/components/cosalka/CasosReales";
 
 const CERTS = [
   "HECHO EN MÉXICO",
@@ -71,6 +73,9 @@ export function StoreAbout() {
         </motion.figure>
       </section>
 
+      {/* the founder's story, in his own words */}
+      <Historia id="historia-completa" open />
+
       {/* timeline */}
       <section className="mx-auto w-full max-w-3xl px-5 pb-20 sm:px-10" aria-label="Historia">
         <motion.ol
@@ -102,6 +107,9 @@ export function StoreAbout() {
         caption="Testimonio · Laboratorio Cosalka"
         duration="1:30"
       />
+
+      {/* before / after photo cases */}
+      <CasosReales id="casos-nosotros" />
 
       {/* science stats */}
       <section className="mx-auto w-full max-w-4xl px-5 pb-20 sm:px-10" aria-label="Ciencia">

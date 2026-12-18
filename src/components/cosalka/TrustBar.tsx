@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Leaf, ShieldCheck, Truck } from "lucide-react";
+import { FlaskConical, ShieldCheck, Truck } from "lucide-react";
+import { EFECTIVIDAD } from "@/lib/cosalka/content";
 import { ApplePayMark, GooglePayMark, MastercardMark, VisaMark } from "@/components/store/payments/brand-marks";
 
 /**
@@ -21,9 +22,9 @@ const ITEMS = [
     body: "Sin resultados · 100% de tu dinero de vuelta",
   },
   {
-    icon: <Leaf size={20} strokeWidth={1.6} />,
-    title: "Orgánico certificado",
-    body: "Sin corticoides · sin esteroides · hecho en México",
+    icon: <FlaskConical size={20} strokeWidth={1.6} />,
+    title: `${EFECTIVIDAD.value} ${EFECTIVIDAD.label}*`,
+    body: "Fórmula nutragenética · sin corticoides · hecho en México",
   },
 ];
 

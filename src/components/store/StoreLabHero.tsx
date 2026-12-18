@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, FlaskConical, type LucideIcon } from "lucide-react";
 import { GlowTitle } from "@/components/cosalka/GlowTitle";
 import { CrossfadeVideo } from "./CrossfadeVideo";
+import { EFECTIVIDAD } from "@/lib/cosalka/content";
 
 /** Clips shown in the lab slide, played one after the other in a loop. */
 const LAB_CLIPS = [
@@ -175,14 +176,14 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
           href="#catalogo"
           className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-mono text-[10px] uppercase tracking-[0.26em] text-white transition-colors hover:bg-graphite"
         >
-          Ver el catálogo
+          Ver productos
           <ArrowDown size={14} className="transition-transform group-hover:translate-y-0.5" />
         </a>
         <Link
           href="/producto/paquete-doble-accion"
-          className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-6 py-3.5 font-mono text-[10px] uppercase tracking-[0.26em] text-ink backdrop-blur-sm transition-colors hover:border-gold"
+          className="group inline-flex items-center gap-2 rounded-full border border-gold/50 bg-white/70 px-6 py-3.5 font-mono text-[10px] uppercase tracking-[0.26em] text-ink backdrop-blur-sm transition-colors hover:border-gold hover:text-gold-deep"
         >
-          Protocolo completo
+          Comprar ahora
           <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       </motion.div>
@@ -207,6 +208,10 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
           </li>
         ))}
       </motion.ul>
+      <p className="mt-4 text-[9.5px] leading-relaxed tracking-wide text-black/40">
+        {EFECTIVIDAD.note}
+        {EFECTIVIDAD.source ? ` ${EFECTIVIDAD.source}` : ""}
+      </p>
     </div>
   );
 

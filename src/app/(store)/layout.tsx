@@ -1,6 +1,7 @@
 import { SmoothScroll } from "@/components/store/SmoothScroll";
 import { StoreNav } from "@/components/store/StoreNav";
 import { StoreFooter } from "@/components/store/StoreFooter";
+import { LabBackdropLazy } from "@/components/cosalka/three/LabBackdropLazy";
 
 const MOTES = [
   { left: "8%", top: "22%", delay: "0s", duration: "13s" },
@@ -25,7 +26,8 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
           />
         ))}
       </div>
-      <div className="relative z-10 flex min-h-screen flex-col bg-paper/60 text-ink selection:bg-gold selection:text-graphite">
+      <LabBackdropLazy />
+      <div className="relative z-10 flex min-h-screen flex-col bg-paper/45 text-ink selection:bg-gold selection:text-graphite">
         <SmoothScroll />
         <StoreNav />
         <main className="relative flex flex-1 flex-col">{children}</main>
