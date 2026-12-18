@@ -41,7 +41,7 @@ function categoryOf(slug: string): CategoryId {
 const TRUST = [
   { icon: Truck, label: "Envío 24/72 h" },
   { icon: ShieldCheck, label: "Garantía 30 días" },
-  { icon: FlaskConical, label: "95% de efectividad*" },
+  { icon: FlaskConical, label: "95% de efectividad" },
   { icon: Lock, label: "Pago cifrado" },
 ] as const;
 

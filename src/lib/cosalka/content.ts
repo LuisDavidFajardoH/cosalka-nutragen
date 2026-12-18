@@ -296,15 +296,10 @@ export const WHATSAPP = {
   message: "Hola, me interesa el protocolo Nutragen de Cosalka. ¿Me pueden dar más información?",
 };
 
-/* ── Efectividad ─────────────────────────────────────────────────────────
- * TODO: completar `source` con la referencia del documento de respaldo
- * que envía Cosalka (estudio, muestra y fecha).
- */
+/* ── Efectividad ───────────────────────────────────────────────────── */
 export const EFECTIVIDAD = {
   value: "95%",
   label: "de efectividad",
-  note: "*Según el estudio de efectividad de Cosalka.",
-  source: "",
 };
 
 /* ── Nuestra historia ────────────────────────────────────────────────────
@@ -331,8 +326,6 @@ export const HISTORIA = {
     { value: "+500", label: "plantas estudiadas" },
     { value: "5", label: "años en dermatología" },
   ],
-  disclaimer:
-    "Historia personal de la familia fundadora. Nutragen es un producto cosmético para el cuidado de la piel y no sustituye el diagnóstico ni el tratamiento médico.",
 };
 
 /* ── Casos reales con fotos (antes / después) ────────────────────────────

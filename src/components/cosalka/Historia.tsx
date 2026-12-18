@@ -110,10 +110,6 @@ export function Historia({ id = "historia", open: openByDefault = false }: { id?
             {open ? "Mostrar menos" : "Conocer la historia completa"}
             <ChevronDown size={14} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
           </button>
-
-          <p className="mt-6 border-t border-black/[0.07] pt-4 text-[10px] leading-relaxed tracking-wide text-black/40">
-            {HISTORIA.disclaimer}
-          </p>
         </motion.article>
       </div>
     </section>

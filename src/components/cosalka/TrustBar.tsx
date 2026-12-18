@@ -23,7 +23,7 @@ const ITEMS = [
   },
   {
     icon: <FlaskConical size={20} strokeWidth={1.6} />,
-    title: `${EFECTIVIDAD.value} ${EFECTIVIDAD.label}*`,
+    title: `${EFECTIVIDAD.value} ${EFECTIVIDAD.label}`,
     body: "Fórmula nutragenética · sin corticoides · hecho en México",
   },
 ];

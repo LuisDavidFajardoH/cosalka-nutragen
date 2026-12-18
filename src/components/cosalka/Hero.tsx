@@ -114,7 +114,6 @@ export function Hero() {
             </span>
             <span className="text-[10px] font-semibold uppercase leading-snug tracking-[0.24em] text-ink">
               {EFECTIVIDAD.label}
-              <span className="text-gold-deep">*</span>
               <span className="mt-0.5 block font-mono text-[8.5px] font-normal tracking-[0.18em] text-black/50">
                 Fórmula nutragenética
               </span>
@@ -192,16 +191,6 @@ export function Hero() {
               Garantía de resultados · 30 días
             </li>
           </motion.ul>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 2 }}
-            className="mt-6 max-w-md text-[9.5px] leading-relaxed tracking-wide text-black/40"
-          >
-            {EFECTIVIDAD.note}
-            {EFECTIVIDAD.source ? ` ${EFECTIVIDAD.source}` : ""}
-          </motion.p>
         </div>
       </div>
 

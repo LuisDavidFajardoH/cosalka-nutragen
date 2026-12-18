@@ -208,10 +208,6 @@ export function StoreLabHero({ videoSide = "right", trust }: Props) {
           </li>
         ))}
       </motion.ul>
-      <p className="mt-4 text-[9.5px] leading-relaxed tracking-wide text-black/40">
-        {EFECTIVIDAD.note}
-        {EFECTIVIDAD.source ? ` ${EFECTIVIDAD.source}` : ""}
-      </p>
     </div>
   );
 
