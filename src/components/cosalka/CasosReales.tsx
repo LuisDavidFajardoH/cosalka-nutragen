@@ -7,6 +7,7 @@ import { CASOS, type CasoReal } from "@/lib/cosalka/content";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { GlowTitle } from "./GlowTitle";
 import { fade } from "./SectionHead";
+import { DnaScramble, ScanReveal, TiltCard } from "./motion-kit";
 
 /**
  * CasosReales — before/after testimonial cards built from the client's own
@@ -33,7 +34,7 @@ export function CasosReales({ id = "casos" }: { id?: string }) {
           transition={{ duration: 0.8 }}
           className="relative z-10 font-mono text-[9px] uppercase tracking-[0.36em] text-black/45"
         >
-          Casos reales · fotos sin filtros
+          <DnaScramble text="Casos reales · fotos sin filtros" />
         </motion.p>
         <div className="mt-6 flex items-end justify-between gap-6">
           <GlowTitle
@@ -57,15 +58,13 @@ export function CasosReales({ id = "casos" }: { id?: string }) {
         data-testid="casos-track"
       >
         {CASOS.map((c, i) => (
+          <TiltCard key={c.id} max={5} className="w-[84vw] max-w-[380px] shrink-0 snap-start rounded-[26px] lg:w-auto lg:max-w-none">
           <motion.figure
-            key={c.id}
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8, delay: (i % 3) * 0.1 }}
-            className={`flex w-[84vw] max-w-[380px] shrink-0 snap-start flex-col overflow-hidden rounded-[26px] border border-black/[0.08] bg-white shadow-[0_22px_60px_rgba(13,13,13,0.08)] lg:w-auto lg:max-w-none ${
-              c.photos.length === 1 ? "lg:col-span-1" : ""
-            }`}
+            className="flex h-full flex-col overflow-hidden rounded-[26px] border border-black/[0.08] bg-white shadow-[0_22px_60px_rgba(13,13,13,0.08)] transition-shadow duration-500 hover:shadow-[0_30px_80px_rgba(157,124,38,0.22)]"
           >
             {/* gold header strip */}
             <div className="flex items-center justify-between bg-gradient-to-r from-gold-deep via-gold to-gold-soft px-5 py-3">
@@ -80,7 +79,8 @@ export function CasosReales({ id = "casos" }: { id?: string }) {
             </div>
 
             {/* photos */}
-            <div className={`grid gap-1 bg-white p-1 ${c.photos.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+            <div className={`relative grid gap-1 rounded-[20px] bg-white p-1 ${c.photos.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+              <ScanReveal delay={0.25 + (i % 3) * 0.12} />
               {c.photos.map((p, pi) => (
                 <button
                   key={p.src}
@@ -129,6 +129,7 @@ export function CasosReales({ id = "casos" }: { id?: string }) {
               </figcaption>
             </div>
           </motion.figure>
+          </TiltCard>
         ))}
       </div>
 

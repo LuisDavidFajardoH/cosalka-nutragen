@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 
 /**
@@ -281,6 +281,30 @@ function DnaHelix({ progress, compact }: { progress: { current: number }; compac
   );
 }
 
+/* ── pointer rig: the whole lab leans gently toward the cursor ────────── */
+
+function PointerRig({ children }: { children: ReactNode }) {
+  const group = useRef<THREE.Group>(null);
+  const target = useRef({ x: 0, y: 0 });
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      target.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      target.current.y = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+  useFrame((_, delta) => {
+    const g = group.current;
+    if (!g) return;
+    const k = 1 - Math.exp(-delta * 1.6);
+    g.rotation.y += (target.current.x * 0.12 - g.rotation.y) * k;
+    g.rotation.x += (target.current.y * 0.07 - g.rotation.x) * k;
+    g.position.x += (target.current.x * 0.35 - g.position.x) * k;
+  });
+  return <group ref={group}>{children}</group>;
+}
+
 /* ── scene + public component ───────────────────────────────────────── */
 
 function ScrollDriver({ progress, still }: { progress: { current: number }; still: boolean }) {
@@ -340,8 +364,10 @@ export function LabBackdrop({ className = "" }: { className?: string }) {
         <hemisphereLight args={["#ffffff", "#b9b2a0", 1.1]} />
         <directionalLight position={[4, 6, 8]} intensity={1.4} />
         <ScrollDriver progress={progress} still={env.still} />
-        <MoleculeField count={env.compact ? 9 : 16} progress={progress} />
-        <DnaHelix progress={progress} compact={env.compact} />
+        <PointerRig>
+          <MoleculeField count={env.compact ? 9 : 16} progress={progress} />
+          <DnaHelix progress={progress} compact={env.compact} />
+        </PointerRig>
       </Canvas>
     </div>
   );

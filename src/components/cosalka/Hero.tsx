@@ -1,6 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { CountUp, DnaScramble } from "./motion-kit";
+import { HexField } from "./HexField";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Star, Truck } from "lucide-react";
 import { scrollToSection } from "@/hooks/use-smooth-scroll";
@@ -23,6 +26,12 @@ const LAB_BG = [
  */
 export function Hero() {
   const add = useCart((s) => s.add);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  // copy drifts up and fades as the hero leaves; the stage zooms in slightly
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const copyO = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
 
   const buyNow = () => {
     add(FLAGSHIP_SLUG);
@@ -31,11 +40,12 @@ export function Hero() {
 
   return (
     <section
+      ref={sectionRef}
       id="inicio"
       className="relative flex min-h-[100svh] w-full items-center overflow-hidden"
     >
       {/* ── 3D stage — the real bottle, upgraded ─────────────────── */}
-      <div className="absolute inset-0" aria-hidden>
+      <motion.div className="absolute inset-0" aria-hidden style={{ scale: stageScale }}>
         <div className="absolute inset-0 bg-[#f3f3f4]" />
         {/* the lab itself, slowly looping */}
         <CrossfadeVideo
@@ -55,15 +65,20 @@ export function Hero() {
               "radial-gradient(closest-side, rgba(255,255,255,0.85), rgba(212,175,55,0.14) 55%, transparent 74%)",
           }}
         />
+        {/* interactive honeycomb — lights up under the cursor, ripples on click */}
+        <HexField className="[mask-image:linear-gradient(to_right,black_0%,black_35%,transparent_80%)]" />
         <GlbBottleStage />
         {/* narrow screens: the bottle floats behind the headline, so ghost it */}
         <div className="absolute inset-0 hidden bg-white/70 [@media(max-aspect-ratio:146/100)]:block" />
         {/* blend into the paper page */}
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#ececee] to-transparent sm:h-40" />
-      </div>
+      </motion.div>
 
       {/* ── copy column ─────────────────────────────────────────── */}
-      <div className="relative z-10 mx-auto w-full max-w-[1700px] px-5 pb-24 pt-32 sm:px-10 sm:pb-28">
+      <motion.div
+        style={{ y: copyY, opacity: copyO }}
+        className="relative z-10 mx-auto w-full max-w-[1700px] px-5 pb-24 pt-32 sm:px-10 sm:pb-28"
+      >
         <div className="max-w-2xl">
           <motion.p
             initial={{ opacity: 0 }}
@@ -72,7 +87,7 @@ export function Hero() {
             className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-white/70 px-4 py-1.5 font-mono text-[9px] uppercase tracking-[0.36em] text-gold-deep backdrop-blur-md sm:text-[10px]"
           >
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_10px_rgba(212,175,55,0.9)]" />
-            {HERO.kicker}
+            <DnaScramble text={HERO.kicker} duration={1400} delay={350} />
           </motion.p>
 
           <GlowTitle
@@ -110,7 +125,7 @@ export function Hero() {
             data-testid="hero-efectividad"
           >
             <span className="gold-text text-[2.6rem] font-semibold leading-none tracking-[-0.04em]">
-              {EFECTIVIDAD.value}
+              <CountUp value={EFECTIVIDAD.value} startOnMount delay={1.15} duration={2.2} />
             </span>
             <span className="text-[10px] font-semibold uppercase leading-snug tracking-[0.24em] text-ink">
               {EFECTIVIDAD.label}
@@ -192,7 +207,7 @@ export function Hero() {
             </li>
           </motion.ul>
         </div>
-      </div>
+      </motion.div>
 
       {/* scroll cue */}
       <motion.button

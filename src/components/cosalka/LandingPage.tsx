@@ -19,6 +19,9 @@ import { StickyBuyBar } from "./StickyBuyBar";
 import { Historia } from "./Historia";
 import { CasosReales } from "./CasosReales";
 import { LabBackdropLazy } from "./three/LabBackdropLazy";
+import { ScrollProgress, VelocityMarquee } from "./motion-kit";
+
+const BRAND_WORDS = ["Nutragenética", "Vanguardia", "Laboratorio", "Pureza", "Eficacia clínica", "Innovación", "Exclusividad"];
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { useProducts } from "@/hooks/use-products";
 
@@ -43,6 +46,7 @@ export function LandingPage() {
     <div className="relative flex min-h-screen flex-col bg-paper text-ink selection:bg-gold selection:text-graphite">
       {/* 3D lab layer — molecules + DNA helix moving with the scroll */}
       <LabBackdropLazy />
+      <ScrollProgress />
 
       {/* light cinematic vignette */}
       <div aria-hidden className="paper-vignette pointer-events-none fixed inset-0 z-[1]" />
@@ -57,6 +61,10 @@ export function LandingPage() {
       <main className="pointer-events-none relative">
         <Hero />
         <Historia />
+        <section aria-label="Valores de la marca" className="relative z-10 py-[5svh]">
+          <VelocityMarquee words={BRAND_WORDS} />
+          <VelocityMarquee words={BRAND_WORDS} reverse outline baseSpeed={1.6} />
+        </section>
         <TrustBar />
         <BuyBox />
         <Verdad />

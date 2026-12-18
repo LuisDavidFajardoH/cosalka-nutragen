@@ -6,6 +6,7 @@ import { useState } from "react";
 import { HISTORIA } from "@/lib/cosalka/content";
 import { GlowTitle } from "./GlowTitle";
 import { fade } from "./SectionHead";
+import { CountUp, DnaScramble } from "./motion-kit";
 
 /**
  * Historia — the founding family's story, told in the founder's own words
@@ -28,7 +29,7 @@ export function Historia({ id = "historia", open: openByDefault = false }: { id?
             className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.36em] text-black/45"
           >
             <Dna size={13} className="text-gold-deep" />
-            {HISTORIA.kicker}
+            <DnaScramble text={HISTORIA.kicker} />
           </motion.p>
 
           <GlowTitle
@@ -54,7 +55,7 @@ export function Historia({ id = "historia", open: openByDefault = false }: { id?
                 className="rounded-2xl border border-black/[0.08] bg-white/75 px-3 py-4 backdrop-blur-md sm:px-4"
               >
                 <span className="block text-[1.9rem] font-semibold leading-none tracking-[-0.04em] text-gold-deep">
-                  {s.value}
+                  <CountUp value={s.value} duration={2} />
                 </span>
                 <span className="mt-2 block text-[8.5px] uppercase leading-snug tracking-[0.08em] text-black/55 sm:text-[9px] sm:tracking-[0.18em]">
                   {s.label}
